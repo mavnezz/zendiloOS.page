@@ -1,5 +1,6 @@
 // [[next]] marks what is only in the test release (a badge while there is
-// one), [[preview]] a preview, and text in {{ }} is there only while there
+// one), [[preview]] a preview, [[dev]] what only the development builds have
+// so far, and text in {{ }} is there only while there
 // is a test release; {nextVersion}, {next}, {nextIsoAmd64}, {nextIsoArm64},
 // {nextDebAmd64} and {nextDebArm64} are the test release's version, page,
 // ISOs and packages (build.mjs), {repo} the repository, {features} the page
@@ -9,10 +10,10 @@ export default {
   locale: 'en_US',
   title: 'zendiloOS: a NAS you run from your browser',
   description:
-    'zendiloOS turns Debian 13 into a NAS with ZFS storage, folders shared over SMB and NFS, an App Center for Docker apps, two-factor sign-in, a firewall and signed updates, all from a desktop in your browser. Free and open source.',
+    'zendiloOS turns Debian 13 into a NAS with ZFS storage, folders shared over SMB and NFS, an App Center for Docker apps, virtual machines, backups, sandboxes for coding agents, two-factor sign-in, a firewall and signed updates, all from a desktop in your browser. Free and open source.',
   tourLabel: 'A tour of zendiloOS',
 
-  badges: { next: 'Test release', preview: 'Preview' },
+  badges: { next: 'Test release', preview: 'Preview', dev: 'Development build' },
 
   nav: {
     label: 'Main',
@@ -62,6 +63,7 @@ export default {
     title: 'Everything a NAS needs, in one desktop.',
     lead: 'Storage, shared folders, apps and the system around them, with windows, a dock and widgets you already know how to use.',
     legend: '[[next]] only in {nextVersion}, not yet in the stable release',
+    legendDev: '[[dev]] on the development channel so far, coming with the next release',
     more: 'Every feature in detail',
     items: [
       {
@@ -107,6 +109,12 @@ export default {
         text: 'Shares copied to another pool, a USB drive, an rsync server, Google Drive or OneDrive, optionally encrypted, and the configuration backed up for a fresh start.',
       },
       {
+        id: 'sandboxes',
+        marks: ['preview', 'dev'],
+        title: 'Sandboxes for coding agents',
+        text: 'Claude Code, Codex or OpenCode at work on a folder of a share, each in a small virtual machine of its own: the internet open, your NAS and your network closed.',
+      },
+      {
         id: 'network',
         marks: ['next'],
         title: 'Network',
@@ -125,7 +133,7 @@ export default {
       {
         id: 'monitor',
         title: 'Monitoring',
-        text: 'Processor, memory, network and disks over time, and notifications by e-mail or webhook before trouble grows.',
+        text: 'Processor, memory, network and disks over time, notifications by e-mail or webhook before trouble grows, and a UPS that shuts the NAS down in time.',
       },
     ],
   },
@@ -144,6 +152,8 @@ export default {
     'backup-restore': 'Restoring from a backup: a version of the media picked, and only the Movies folder chosen.',
     updates: 'Updates in the control panel: zendiloOS 0.5.0 installed from the stable channel, the steps of the last update done, and everything current.',
     'config-backup': 'The configuration backup in the control panel: weekly on Sunday at 03:00 into the share backups, the newest 7 kept, and the last backup’s file.',
+    sandboxes: 'The Sandboxes app: the sandbox bakery running Claude Code on the folder projects/website with its processor and memory load, beside a stopped one for Codex and one with only a shell.',
+    'sandbox-terminal': 'The terminal of a sandbox in the browser: Claude Code started in /workspace, the folder of a share it works on, with a request typed in.',
   },
 
   tour: [
@@ -216,6 +226,18 @@ export default {
         'Mirrors, or dated versions kept by number and age',
         'Names and contents encrypted if you like',
         'Every run logged, a failed one notified',
+      ],
+    },
+    {
+      id: 'sandboxes',
+      marks: ['preview', 'dev'],
+      eyebrow: 'Sandboxes',
+      title: 'Coding agents in a box of their own.',
+      text: 'Install the Sandboxes plugin from the App Center and give a coding agent a folder of a share to work on. Each sandbox is a small virtual machine with its own kernel and its own Docker. It reaches the internet, never your NAS or your network, and your API keys never enter it.',
+      checks: [
+        'Claude Code, Codex or OpenCode installed on the first start, or just a shell',
+        'Every connection logged, and what a sandbox may not reach refused',
+        'A checkpoint at every start, and the folder taken back to one',
       ],
     },
     {
@@ -377,14 +399,14 @@ export default {
   details: {
     title: 'zendiloOS in detail: storage, shares, apps, VMs, backups and more',
     description:
-      'What zendiloOS does, area by area: ZFS storage, SMB and NFS shares, apps and Docker, virtual machines, backups, network, security, updates, monitoring and hardware, with what is a preview{{ and what is in the test release}}.',
+      'What zendiloOS does, area by area: ZFS storage, SMB and NFS shares, apps and Docker, virtual machines, backups, sandboxes for coding agents, network, security, updates, monitoring and hardware, with what is a preview{{ and what is in the test release}}.',
     eyebrow: 'Features in detail',
     heading: 'What zendiloOS does, <em>area by area</em>.',
     lead: 'Each area in a few sentences, with its specifics, what is still a preview, and where the documentation tells more.',
     legend:
       '[[next]] only in {nextVersion}, not yet in the stable release · [[preview]] may still change · Everything is tested in virtual machines; on real hardware it has run only on one small x86-64 board so far.',
     legendStable:
-      '[[preview]] may still change · Everything is tested in virtual machines; on real hardware it has run only on one small x86-64 board so far.',
+      '[[preview]] may still change · [[dev]] on the development channel so far, coming with the next release · Everything is tested in virtual machines; on real hardware it has run only on one small x86-64 board so far.',
     tocLabel: 'Areas',
     docs: 'In the documentation:',
     areas: [
@@ -445,7 +467,7 @@ export default {
           ['Docker app', 'Containers, images, networks and Compose projects; a page for every container with its live log and a terminal'],
           ['Image updates', 'Containers with a newer image marked, updated from the list or on a schedule'],
           ['Volumes', 'Listed with the containers that use them, backed up into a share daily, weekly or monthly, restored under their name or into another volume'],
-          ['Plugins', 'Docker, certificates from Let’s Encrypt; virtual machines and Backup [[next]]'],
+          ['Plugins', 'Docker, certificates from Let’s Encrypt, virtual machines, Backup; Sandboxes [[dev]]'],
           ['Architectures [[next]]', 'Each app says which architectures its images are made for; one that has none for your machine cannot be installed'],
           ['Tested', 'In virtual machines: Docker installed as a plugin, projects with consent, the terminal, image updates, volumes backed up and restored, an app from the catalog becoming your own project.'],
         ],
@@ -463,14 +485,14 @@ export default {
         ],
         specs: [
           ['Hardware', 'Up to 8 disks (virtio or SATA), up to 4 network cards (virtio or e1000e), up to 3 drives for ISOs; UEFI or BIOS'],
-          ['Presets', 'Linux, Windows (with TPM and Secure Boot) and other'],
+          ['Presets', 'Linux, Windows (with TPM and Secure Boot, Microsoft’s certificates of 2011 and 2023) and other'],
           ['Networks', 'Through the NAS, on a bridge, directly on a network card (macvtap), or on an internal network that the NAS itself stays off'],
           ['Storage', 'Disks as ZFS volumes on one or more pools; each pool shows its health, its space and the VMs on it'],
           ['Images', 'ISOs copied from a share or uploaded from the browser'],
           ['Console and load', 'The console in the browser (noVNC); processor and memory of every VM live'],
           ['Snapshots', 'All disks at once, the guest’s file systems frozen if its QEMU guest agent answers; hourly, daily, weekly or monthly; rolled back while the VM is off'],
           ['Backups', 'Every disk compressed with zstd and checked by its checksum when restored'],
-          ['Host devices', 'USB devices, also while the VM runs; PCI devices with an IOMMU and the VM off. Devices the host needs, such as the controller of its disks, are refused'],
+          ['Host devices', 'USB devices, also while the VM runs; PCI devices with an IOMMU and the VM off; checked again at every start. Devices the host needs, such as the controller of its disks, its network card or the UPS, are refused'],
           ['Tested', 'In nested virtual machines: VMs with several disks and cards, the image library, the console, snapshots compared by checksum, backups restored, a TPM and Secure Boot. Not yet: devices handed through on real hardware, and a Windows 11 installation.'],
         ],
         docs: [['Virtual machines', 'docs/architecture.md#413-virtual-machines']],
@@ -495,6 +517,32 @@ export default {
           ['Tested', 'In virtual machines: mirrors and versions between pools, a USB drive, an rsync daemon and SSH, restores, an encrypted backup. Google Drive and OneDrive only against stand-ins: no backup has gone to a real account yet.'],
         ],
         docs: [['Backup', 'docs/architecture.md#414-backup']],
+      },
+      {
+        id: 'sandboxes',
+        label: 'Sandboxes',
+        marks: ['preview', 'dev'],
+        title: 'Coding agents in a box of their own.',
+        text: [
+          'The Sandboxes plugin of the App Center runs coding agents such as Claude Code, Codex and OpenCode in small virtual machines on the NAS. Each sandbox has its own kernel under KVM, its own Docker and a disk of its own for the agent’s home. The folder of a share it works on appears in it as /workspace, and what the agent writes there belongs to the share.',
+          'A sandbox has no network card. Its only way out is a relay on the NAS, which connects it to the internet but never to the NAS itself or to your network, logs every connection and every name it looks up, and puts your API keys into the agent’s requests on the way: the keys never enter the sandbox.',
+          'A checkpoint of the folder is taken at every start, and another whenever you ask. What changed since one is listed, and the folder of a stopped sandbox goes back to it in a click. Sandboxes are a preview for administrators, so far on the development channel only.',
+        ],
+        specs: [
+          ['Agents', 'Claude Code, Codex and OpenCode, installed on the first start and brought up to date; or just a shell'],
+          ['The machine', 'A small virtual machine under KVM, its system disk cloned from a base image the NAS builds from Debian’s archives; 2 processors and 4 GiB of memory unless you choose otherwise'],
+          ['Network', 'The internet open; the NAS, every network it is on or routes to and every private address closed; no IPv6 yet'],
+          ['Connection log', 'Every connection and DNS query with its time, destination and outcome, refusals included, kept for 14 days'],
+          ['Keys', 'An Anthropic or OpenAI API key or a Claude subscription token, stored on the NAS without ever being shown again, and put into the agent’s requests by the relay'],
+          ['Checkpoints', 'Snapshots of the folder’s share, at every start and by hand; the changes since one listed; the folder taken back while the sandbox is stopped, and that undone again if you like'],
+          ['Terminal', 'In the browser: the agent in one window, shells in others; closing it leaves the agent at work'],
+          ['Requirements', 'KVM (Intel VT-x or AMD-V on x86-64, or arm64) and vsock; 8 GB of memory recommended'],
+          ['Tested', 'In nested virtual machines: the plugin, a base image built, a sandbox on a folder of a share, the internet reached and the NAS and LAN refused, a key put in by the relay, Claude Code installed, checkpoints taken and undone. On real hardware: one x86-64 machine with Claude Code. Not yet: the installation of Codex and OpenCode, and a sandbox on arm64.'],
+        ],
+        docs: [
+          ['Sandboxes', 'docs/architecture.md#417-sandboxes'],
+          ['Their network and terminal', 'docs/architecture.md#418-the-sandboxes-network-and-terminal'],
+        ],
       },
       {
         id: 'network',
@@ -529,7 +577,7 @@ export default {
           ['Sign-in', 'Two-factor with an authenticator app, recovery codes, a password policy, limits on failed sign-ins and blocked addresses'],
           ['Roles', 'Administrator, user and read only; the server checks every request, whatever the interface shows'],
           ['Firewall', 'nftables, rules by service, address or network, Docker’s published ports included; a change goes back after 90 seconds unless confirmed'],
-          ['HTTPS', 'TLS 1.2 or newer; the machine’s own certificate, or one from Let’s Encrypt through HTTP-01 or DNS-01'],
+          ['HTTPS', 'TLS 1.2 or newer; the machine’s own certificate, or one from Let’s Encrypt through HTTP-01 or DNS-01; HSTS if you want it, with an issued certificate'],
           ['DNS providers [[next]]', '81 for DNS-01, from dynamic DNS services such as IPv64 to hosters and large clouds, each checked against Debian’s acme.sh'],
           ['SSH', 'Switched on for a job, with its port and who may log in; it switches itself off again after up to a day'],
           ['Audit log', 'Every change by an administrator recorded; searched and exported as CSV [[next]]'],
@@ -557,6 +605,7 @@ export default {
           ['Downloads [[next]]', 'Tried up to four times when GitHub does not answer'],
           ['Configuration backup [[next]]', 'Encrypted with age and a passphrase of at least 12 characters; downloaded, or daily or weekly into a share or onto a USB drive, the newest kept'],
           ['Restore [[next]]', 'In the first setup or later; the whole file checked before anything changes; pools imported on request; network and firewall applied only once confirmed'],
+          ['More restored [[dev]]', 'The Backup plugin’s SSH key, Let’s Encrypt’s accounts, your Docker projects and what your VMs were given, so that they start again on a fresh installation'],
           ['Rescue [[next]]', '“Rescue a zendiloOS system” in the ISO’s boot menu: a shell in the installed system, to copy a backup off a machine that does not start or to repair it'],
           ['Still to come', 'A recovery entry in the installed system’s boot menu, and a live image with ZFS for a machine whose system disk is gone'],
           ['Tested', 'In virtual machines: updates of Debian and zendiloOS, refusals, a kernel without ZFS never started, an older installation upgraded with its data, a configuration backup restored on a fresh machine and its pool imported.'],
@@ -573,6 +622,7 @@ export default {
         text: [
           'Widgets on the desktop and the resource monitor show processor, memory, network and disks over time. zendiloOS looks at the pools every minute and at the disks’ SMART values every six hours, and tells you when something changes.',
           'Notifications reach you in the browser, by e-mail through a mail server you name, and by webhook, chosen for each kind. One that cannot go out because the network is not up yet is tried again later. [[next]]',
+          'A UPS is followed through Network UPS Tools: on battery the NAS shuts down at a charge or after the minutes you choose, and says why. It can pass its UPS’s state on to other devices, or follow a UPS that another device has.',
         ],
         specs: [
           ['Channels', 'In the browser, by e-mail through one mail server, by webhook; chosen for each kind'],
@@ -580,9 +630,13 @@ export default {
           ['eMMC [[next]]', 'The wear of an eMMC system disk, which has no SMART, as on single-board computers such as the ZimaBoard'],
           ['Delivery [[next]]', 'A queue that survives restarts: tried again from a minute up to an hour apart, for about twelve hours'],
           ['Fewer writes [[next]]', 'Requests that only read logged at debug level only, the journal kept to 512 MiB, systemd reloaded only when something changed'],
-          ['Tested', 'In virtual machines: e-mail and webhook, a delivery tried again once the receiver is back, also across a restart.'],
+          ['UPS', 'On this NAS over USB, on the network over SNMP, or on another device running Network UPS Tools, such as another NAS; shut down at a charge from 5 to 95 % or after 1 to 720 minutes on battery; the state passed on to devices that follow this NAS'],
+          ['Tested', 'In virtual machines: e-mail and webhook, a delivery tried again once the receiver is back, also across a restart; a UPS simulated by Network UPS Tools, a power cut, a shutdown at a charge and after minutes on battery, another device’s UPS followed. Not yet: a real UPS.'],
         ],
-        docs: [['Monitoring', 'docs/architecture.md#5-storage-concept']],
+        docs: [
+          ['Monitoring', 'docs/architecture.md#5-storage-concept'],
+          ['UPS', 'docs/architecture.md#416-ups'],
+        ],
       },
       {
         id: 'hardware',

@@ -1,5 +1,6 @@
 // [[next]] markiert, was es nur im Testrelease gibt (ein Abzeichen, solange
-// es eines gibt), [[preview]] eine Vorschau, und Text in {{ }} steht nur da,
+// es eines gibt), [[preview]] eine Vorschau, [[dev]], was bisher nur die
+// Entwicklungs-Builds haben, und Text in {{ }} steht nur da,
 // solange es ein Testrelease gibt; {nextVersion}, {next}, {nextIsoAmd64},
 // {nextIsoArm64}, {nextDebAmd64} und {nextDebArm64} sind Version, Seite, ISOs
 // und Pakete des Testreleases (build.mjs), {repo} das Repository, {features}
@@ -9,10 +10,10 @@ export default {
   locale: 'de_DE',
   title: 'zendiloOS: ein NAS, das Sie im Browser bedienen',
   description:
-    'zendiloOS macht aus Debian 13 ein NAS mit ZFS-Speicher, über SMB und NFS freigegebenen Ordnern, einem App Center für Docker-Apps, Zwei-Faktor-Anmeldung, Firewall und signierten Updates, bedient über einen Desktop im Browser. Kostenlos und Open Source.',
+    'zendiloOS macht aus Debian 13 ein NAS mit ZFS-Speicher, über SMB und NFS freigegebenen Ordnern, einem App Center für Docker-Apps, virtuellen Maschinen, Backups, Sandboxes für Coding-Agents, Zwei-Faktor-Anmeldung, Firewall und signierten Updates, bedient über einen Desktop im Browser. Kostenlos und Open Source.',
   tourLabel: 'Ein Rundgang durch zendiloOS',
 
-  badges: { next: 'Testrelease', preview: 'Vorschau' },
+  badges: { next: 'Testrelease', preview: 'Vorschau', dev: 'Entwicklungs-Build' },
 
   nav: {
     label: 'Hauptmenü',
@@ -62,6 +63,7 @@ export default {
     title: 'Alles, was ein NAS braucht, auf einem Desktop.',
     lead: 'Speicher, freigegebene Ordner, Apps und das System drumherum, mit Fenstern, Dock und Widgets, wie Sie sie längst kennen.',
     legend: '[[next]] nur in {nextVersion}, noch nicht im stabilen Release',
+    legendDev: '[[dev]] bisher im Entwicklungskanal, kommt mit dem nächsten Release',
     more: 'Alle Funktionen im Detail',
     items: [
       {
@@ -107,6 +109,12 @@ export default {
         text: 'Freigaben auf einen anderen Pool, ein USB-Laufwerk, einen rsync-Server, Google Drive oder OneDrive, auf Wunsch verschlüsselt, und die Konfiguration gesichert für einen Neuanfang.',
       },
       {
+        id: 'sandboxes',
+        marks: ['preview', 'dev'],
+        title: 'Sandboxes für Coding-Agents',
+        text: 'Claude Code, Codex oder OpenCode bei der Arbeit an einem Ordner einer Freigabe, jeder in einer eigenen kleinen virtuellen Maschine: das Internet offen, Ihr NAS und Ihr Netzwerk zu.',
+      },
+      {
         id: 'network',
         marks: ['next'],
         title: 'Netzwerk',
@@ -125,7 +133,7 @@ export default {
       {
         id: 'monitor',
         title: 'Überwachung',
-        text: 'Prozessor, Speicher, Netzwerk und Platten im Verlauf, und Benachrichtigungen per E-Mail oder Webhook, bevor es ernst wird.',
+        text: 'Prozessor, Speicher, Netzwerk und Platten im Verlauf, Benachrichtigungen per E-Mail oder Webhook, bevor es ernst wird, und eine USV, die das NAS rechtzeitig herunterfährt.',
       },
     ],
   },
@@ -144,6 +152,8 @@ export default {
     'backup-restore': 'Wiederherstellen aus einem Backup: eine Version der Medien gewählt und darin nur der Ordner Movies.',
     updates: 'Updates in der Systemsteuerung: zendiloOS 0.5.0 aus dem stabilen Kanal ist installiert, die Schritte des letzten Updates sind erledigt, alles ist aktuell.',
     'config-backup': 'Die Konfigurationssicherung in der Systemsteuerung: wöchentlich sonntags um 03:00 in die Freigabe backups, die neuesten 7 behalten, dazu die Datei der letzten Sicherung.',
+    sandboxes: 'Die App Sandboxes: die Sandbox bakery, in der Claude Code am Ordner projects/website arbeitet, mit ihrer Prozessor- und Speicherlast, daneben eine gestoppte für Codex und eine nur mit Shell.',
+    'sandbox-terminal': 'Das Terminal einer Sandbox im Browser: Claude Code gestartet in /workspace, dem Ordner einer Freigabe, an dem es arbeitet, mit einer eingetippten Bitte.',
   },
 
   tour: [
@@ -216,6 +226,18 @@ export default {
         'Spiegel, oder datierte Versionen, behalten nach Anzahl und Alter',
         'Namen und Inhalte auf Wunsch verschlüsselt',
         'Jeder Lauf protokolliert, ein fehlgeschlagener gemeldet',
+      ],
+    },
+    {
+      id: 'sandboxes',
+      marks: ['preview', 'dev'],
+      eyebrow: 'Sandboxes',
+      title: 'Coding-Agents in einer eigenen Kiste.',
+      text: 'Installieren Sie das Plugin Sandboxes aus dem App Center und geben Sie einem Coding-Agent einen Ordner einer Freigabe zum Arbeiten. Jede Sandbox ist eine kleine virtuelle Maschine mit eigenem Kernel und eigenem Docker. Sie erreicht das Internet, aber nie Ihr NAS oder Ihr Netzwerk, und Ihre API-Schlüssel gelangen nie hinein.',
+      checks: [
+        'Claude Code, Codex oder OpenCode beim ersten Start installiert, oder nur eine Shell',
+        'Jede Verbindung protokolliert, und was eine Sandbox nicht erreichen darf, abgewiesen',
+        'Ein Checkpoint bei jedem Start, und der Ordner auf einen zurückgesetzt',
       ],
     },
     {
@@ -377,14 +399,14 @@ export default {
   details: {
     title: 'zendiloOS im Detail: Speicher, Freigaben, Apps, VMs, Backups und mehr',
     description:
-      'Was zendiloOS kann, Bereich für Bereich: ZFS-Speicher, Freigaben über SMB und NFS, Apps und Docker, virtuelle Maschinen, Backups, Netzwerk, Sicherheit, Updates, Überwachung und Hardware, mit dem, was noch Vorschau ist{{ und was im Testrelease steckt}}.',
+      'Was zendiloOS kann, Bereich für Bereich: ZFS-Speicher, Freigaben über SMB und NFS, Apps und Docker, virtuelle Maschinen, Backups, Sandboxes für Coding-Agents, Netzwerk, Sicherheit, Updates, Überwachung und Hardware, mit dem, was noch Vorschau ist{{ und was im Testrelease steckt}}.',
     eyebrow: 'Funktionen im Detail',
     heading: 'Was zendiloOS kann, <em>Bereich für Bereich</em>.',
     lead: 'Jeder Bereich in wenigen Sätzen, mit den Einzelheiten, dem, was noch Vorschau ist, und dem Weg zur ausführlichen Dokumentation.',
     legend:
       '[[next]] nur in {nextVersion}, noch nicht im stabilen Release · [[preview]] kann sich noch ändern · Getestet wird alles in virtuellen Maschinen; auf echter Hardware lief es bisher nur auf einem kleinen x86-64-Board.',
     legendStable:
-      '[[preview]] kann sich noch ändern · Getestet wird alles in virtuellen Maschinen; auf echter Hardware lief es bisher nur auf einem kleinen x86-64-Board.',
+      '[[preview]] kann sich noch ändern · [[dev]] bisher im Entwicklungskanal, kommt mit dem nächsten Release · Getestet wird alles in virtuellen Maschinen; auf echter Hardware lief es bisher nur auf einem kleinen x86-64-Board.',
     tocLabel: 'Bereiche',
     docs: 'In der Dokumentation (englisch):',
     areas: [
@@ -445,7 +467,7 @@ export default {
           ['Docker-App', 'Container, Images, Netzwerke und Compose-Projekte; eine Seite für jeden Container mit Live-Log und Terminal'],
           ['Image-Updates', 'Container mit neuerem Image markiert, aus der Liste oder nach Zeitplan aktualisiert'],
           ['Volumes', 'Mit den Containern aufgelistet, die sie nutzen, täglich, wöchentlich oder monatlich in eine Freigabe gesichert, unter ihrem Namen oder in ein anderes Volume wiederhergestellt'],
-          ['Plugins', 'Docker, Zertifikate von Let’s Encrypt; virtuelle Maschinen und Backup [[next]]'],
+          ['Plugins', 'Docker, Zertifikate von Let’s Encrypt, virtuelle Maschinen, Backup; Sandboxes [[dev]]'],
           ['Architekturen [[next]]', 'Jede App sagt, für welche Architekturen ihre Images gebaut sind; eine ohne passendes Image für Ihren Rechner lässt sich nicht installieren'],
           ['Getestet', 'In virtuellen Maschinen: Docker als Plugin installiert, Projekte mit Zustimmung, das Terminal, Image-Updates, Volumes gesichert und wiederhergestellt, eine App aus dem Katalog als eigenes Projekt.'],
         ],
@@ -463,14 +485,14 @@ export default {
         ],
         specs: [
           ['Hardware', 'Bis zu 8 Platten (virtio oder SATA), bis zu 4 Netzwerkkarten (virtio oder e1000e), bis zu 3 Laufwerke für ISOs; UEFI oder BIOS'],
-          ['Vorlagen', 'Linux, Windows (mit TPM und Secure Boot) und Sonstige'],
+          ['Vorlagen', 'Linux, Windows (mit TPM und Secure Boot, Microsofts Zertifikaten von 2011 und 2023) und Sonstige'],
           ['Netzwerke', 'Über das NAS, an einer Bridge, direkt an einer Netzwerkkarte (macvtap) oder in einem internen Netz, von dem sich das NAS selbst fernhält'],
           ['Speicher', 'Platten als ZFS-Volumes auf einem oder mehreren Pools; jeder Pool zeigt seinen Zustand, seinen Platz und die VMs darauf'],
           ['Images', 'ISOs aus einer Freigabe kopiert oder aus dem Browser hochgeladen'],
           ['Konsole und Last', 'Die Konsole im Browser (noVNC); Prozessor und Speicher jeder VM live'],
           ['Snapshots', 'Alle Platten auf einmal, die Dateisysteme des Gasts eingefroren, wenn sein QEMU Guest Agent antwortet; stündlich, täglich, wöchentlich oder monatlich; zurückgesetzt, während die VM aus ist'],
           ['Backups', 'Jede Platte mit zstd komprimiert und beim Wiederherstellen an ihrer Prüfsumme geprüft'],
-          ['Geräte des Rechners', 'USB-Geräte, auch während die VM läuft; PCI-Geräte mit IOMMU und ausgeschalteter VM. Geräte, die der Rechner selbst braucht, etwa der Controller seiner Platten, werden verweigert'],
+          ['Geräte des Rechners', 'USB-Geräte, auch während die VM läuft; PCI-Geräte mit IOMMU und ausgeschalteter VM; bei jedem Start erneut geprüft. Geräte, die der Rechner selbst braucht, etwa der Controller seiner Platten, seine Netzwerkkarte oder die USV, werden verweigert'],
           ['Getestet', 'In verschachtelten virtuellen Maschinen: VMs mit mehreren Platten und Karten, die Image-Bibliothek, die Konsole, Snapshots per Prüfsumme verglichen, Backups wiederhergestellt, TPM und Secure Boot. Noch nicht: durchgereichte Geräte auf echter Hardware und eine Installation von Windows 11.'],
         ],
         docs: [['Virtuelle Maschinen', 'docs/architecture.md#413-virtual-machines']],
@@ -495,6 +517,32 @@ export default {
           ['Getestet', 'In virtuellen Maschinen: Spiegel und Versionen zwischen Pools, ein USB-Laufwerk, ein rsync-Daemon und SSH, Wiederherstellungen, ein verschlüsseltes Backup. Google Drive und OneDrive nur gegen Attrappen: Ein Backup in ein echtes Konto gab es noch nicht.'],
         ],
         docs: [['Backup', 'docs/architecture.md#414-backup']],
+      },
+      {
+        id: 'sandboxes',
+        label: 'Sandboxes',
+        marks: ['preview', 'dev'],
+        title: 'Coding-Agents in einer eigenen Kiste.',
+        text: [
+          'Das Plugin Sandboxes im App Center lässt Coding-Agents wie Claude Code, Codex und OpenCode in kleinen virtuellen Maschinen auf dem NAS laufen. Jede Sandbox hat ihren eigenen Kernel unter KVM, ihr eigenes Docker und eine eigene Platte für das Home des Agents. Der Ordner einer Freigabe, an dem sie arbeitet, erscheint in ihr als /workspace, und was der Agent dort schreibt, gehört der Freigabe.',
+          'Eine Sandbox hat keine Netzwerkkarte. Ihr einziger Weg nach draußen ist ein Relay auf dem NAS: Es verbindet sie mit dem Internet, aber nie mit dem NAS selbst oder Ihrem Netzwerk, protokolliert jede Verbindung und jeden Namen, den sie nachschlägt, und setzt Ihre API-Schlüssel unterwegs in die Anfragen des Agents ein. Die Schlüssel gelangen nie in die Sandbox.',
+          'Bei jedem Start wird ein Checkpoint des Ordners angelegt, und ein weiterer, wann immer Sie wollen. Was sich seit einem geändert hat, wird aufgelistet, und der Ordner einer gestoppten Sandbox geht mit einem Klick dorthin zurück. Sandboxes sind eine Vorschau für Administratoren, bisher nur im Entwicklungskanal.',
+        ],
+        specs: [
+          ['Agents', 'Claude Code, Codex und OpenCode, beim ersten Start installiert und aktuell gehalten; oder nur eine Shell'],
+          ['Die Maschine', 'Eine kleine virtuelle Maschine unter KVM, ihre Systemplatte geklont aus einem Basis-Image, das das NAS aus Debians Archiven baut; 2 Prozessoren und 4 GiB Speicher, wenn Sie nichts anderes wählen'],
+          ['Netzwerk', 'Das Internet offen; das NAS, jedes Netz, in dem es ist oder in das es routet, und jede private Adresse zu; noch kein IPv6'],
+          ['Verbindungsprotokoll', 'Jede Verbindung und DNS-Anfrage mit Zeit, Ziel und Ergebnis, Abweisungen eingeschlossen, 14 Tage aufbewahrt'],
+          ['Schlüssel', 'Ein API-Schlüssel von Anthropic oder OpenAI oder ein Token eines Claude-Abos, auf dem NAS gespeichert, ohne je wieder angezeigt zu werden, und vom Relay in die Anfragen des Agents eingesetzt'],
+          ['Checkpoints', 'Snapshots der Freigabe des Ordners, bei jedem Start und von Hand; die Änderungen seit einem aufgelistet; der Ordner zurückgesetzt, während die Sandbox gestoppt ist, und das auf Wunsch wieder rückgängig gemacht'],
+          ['Terminal', 'Im Browser: der Agent in einem Fenster, Shells in weiteren; wird es geschlossen, arbeitet der Agent weiter'],
+          ['Voraussetzungen', 'KVM (Intel VT-x oder AMD-V auf x86-64, oder arm64) und vsock; 8 GB Speicher empfohlen'],
+          ['Getestet', 'In verschachtelten virtuellen Maschinen: das Plugin, ein Basis-Image gebaut, eine Sandbox an einem Ordner einer Freigabe, das Internet erreicht und NAS und LAN abgewiesen, ein Schlüssel vom Relay eingesetzt, Claude Code installiert, Checkpoints angelegt und zurückgesetzt. Auf echter Hardware: ein x86-64-Rechner mit Claude Code. Noch nicht: die Installation von Codex und OpenCode und eine Sandbox auf arm64.'],
+        ],
+        docs: [
+          ['Sandboxes', 'docs/architecture.md#417-sandboxes'],
+          ['Ihr Netzwerk und Terminal', 'docs/architecture.md#418-the-sandboxes-network-and-terminal'],
+        ],
       },
       {
         id: 'network',
@@ -529,7 +577,7 @@ export default {
           ['Anmeldung', 'Zwei Faktoren mit einer Authenticator-App, Wiederherstellungscodes, eine Passwortrichtlinie, Grenzen für Fehlanmeldungen und gesperrte Adressen'],
           ['Rollen', 'Administrator, Benutzer und Nur-Lesen; der Server prüft jede Anfrage, egal was die Oberfläche zeigt'],
           ['Firewall', 'nftables, Regeln nach Dienst, Adresse oder Netz, die von Docker veröffentlichten Ports eingeschlossen; eine Änderung geht nach 90 Sekunden ohne Bestätigung zurück'],
-          ['HTTPS', 'TLS 1.2 oder neuer; das eigene Zertifikat des Rechners oder eines von Let’s Encrypt über HTTP-01 oder DNS-01'],
+          ['HTTPS', 'TLS 1.2 oder neuer; das eigene Zertifikat des Rechners oder eines von Let’s Encrypt über HTTP-01 oder DNS-01; auf Wunsch HSTS, mit einem ausgestellten Zertifikat'],
           ['DNS-Anbieter [[next]]', '81 für DNS-01, von DynDNS-Diensten wie IPv64 bis zu Hostern und großen Clouds, jeder gegen Debians acme.sh geprüft'],
           ['SSH', 'Für eine Aufgabe eingeschaltet, mit Port und der Wahl, wer sich anmelden darf; nach spätestens einem Tag schaltet es sich selbst wieder ab'],
           ['Protokoll', 'Jede Änderung eines Administrators festgehalten; durchsuchbar und als CSV exportiert [[next]]'],
@@ -557,6 +605,7 @@ export default {
           ['Downloads [[next]]', 'Bis zu viermal versucht, wenn GitHub nicht antwortet'],
           ['Konfigurationssicherung [[next]]', 'Mit age und einer Passphrase von mindestens 12 Zeichen verschlüsselt; heruntergeladen, oder täglich oder wöchentlich in eine Freigabe oder auf ein USB-Laufwerk, die neuesten behalten'],
           ['Wiederherstellung [[next]]', 'Bei der Ersteinrichtung oder später; die ganze Datei geprüft, bevor sich etwas ändert; Pools auf Wunsch importiert; Netzwerk und Firewall erst nach Bestätigung übernommen'],
+          ['Mehr wiederhergestellt [[dev]]', 'Der SSH-Schlüssel des Backup-Plugins, die Konten bei Let’s Encrypt, Ihre Docker-Projekte und was Ihre VMs bekommen haben, sodass sie auf einer frischen Installation wieder starten'],
           ['Rettung [[next]]', '„Rescue a zendiloOS system“ im Startmenü des ISO: eine Shell im installierten System, um von einem Rechner, der nicht mehr startet, eine Sicherung zu holen oder ihn zu reparieren'],
           ['Noch nicht', 'Ein Wiederherstellungseintrag im Startmenü des installierten Systems und ein Live-Image mit ZFS für einen Rechner, dessen Systemplatte fehlt'],
           ['Getestet', 'In virtuellen Maschinen: Updates von Debian und zendiloOS, Verweigerungen, ein Kernel ohne ZFS, der nie startet, eine ältere Installation mit ihren Daten aktualisiert, eine Konfigurationssicherung auf einem frischen Rechner wiederhergestellt und ihr Pool importiert.'],
@@ -573,6 +622,7 @@ export default {
         text: [
           'Widgets auf dem Desktop und die Ressourcenanzeige zeigen Prozessor, Speicher, Netzwerk und Platten im Verlauf. zendiloOS sieht jede Minute nach den Pools und alle sechs Stunden nach den SMART-Werten der Platten und sagt Bescheid, wenn sich etwas ändert.',
           'Benachrichtigungen erreichen Sie im Browser, per E-Mail über einen Mailserver Ihrer Wahl und per Webhook, für jede Art einzeln gewählt. Eine, die nicht hinausgeht, weil das Netz noch nicht steht, wird später erneut versucht. [[next]]',
+          'Eine USV verfolgt zendiloOS über Network UPS Tools: Im Akkubetrieb fährt das NAS bei einer Ladung oder nach den Minuten Ihrer Wahl herunter und sagt, warum. Es kann den Zustand seiner USV an andere Geräte weitergeben oder einer USV folgen, die an einem anderen Gerät hängt.',
         ],
         specs: [
           ['Kanäle', 'Im Browser, per E-Mail über einen Mailserver, per Webhook; für jede Art einzeln gewählt'],
@@ -580,9 +630,13 @@ export default {
           ['eMMC [[next]]', 'Der Verschleiß einer eMMC-Systemplatte, die kein SMART kennt, wie auf Einplatinenrechnern, etwa dem ZimaBoard'],
           ['Zustellung [[next]]', 'Eine Warteschlange, die Neustarts übersteht: erneut versucht, anfangs nach einer Minute, später stündlich, etwa zwölf Stunden lang'],
           ['Weniger Schreibzugriffe [[next]]', 'Anfragen, die nur lesen, nur noch im Debug-Protokoll, das Journal auf 512 MiB begrenzt, systemd nur neu geladen, wenn sich etwas geändert hat'],
-          ['Getestet', 'In virtuellen Maschinen: E-Mail und Webhook, eine Zustellung erneut versucht, sobald der Empfänger zurück ist, auch über einen Neustart hinweg.'],
+          ['USV', 'An diesem NAS über USB, im Netzwerk über SNMP oder an einem anderen Gerät mit Network UPS Tools, etwa einem anderen NAS; heruntergefahren bei einer Ladung von 5 bis 95 % oder nach 1 bis 720 Minuten im Akkubetrieb; der Zustand weitergegeben an Geräte, die diesem NAS folgen'],
+          ['Getestet', 'In virtuellen Maschinen: E-Mail und Webhook, eine Zustellung erneut versucht, sobald der Empfänger zurück ist, auch über einen Neustart hinweg; eine von Network UPS Tools simulierte USV, ein Stromausfall, ein Herunterfahren bei einer Ladung und nach Minuten im Akkubetrieb, der USV eines anderen Geräts gefolgt. Noch nicht: eine echte USV.'],
         ],
-        docs: [['Überwachung', 'docs/architecture.md#5-storage-concept']],
+        docs: [
+          ['Überwachung', 'docs/architecture.md#5-storage-concept'],
+          ['USV', 'docs/architecture.md#416-ups'],
+        ],
       },
       {
         id: 'hardware',

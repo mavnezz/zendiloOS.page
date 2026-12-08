@@ -22,6 +22,7 @@ const ICONS = {
     '<path d="M12 17v4"/><path d="m14.305 7.53.923-.382"/><path d="m15.228 4.852-.923-.383"/><path d="m16.852 3.228-.383-.924"/><path d="m16.852 8.772-.383.923"/><path d="m19.148 3.228.383-.924"/><path d="m19.53 9.696-.382-.924"/><path d="m20.772 4.852.924-.383"/><path d="m20.772 7.148.924.383"/><path d="M22 13v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"/><path d="M8 21h8"/><circle cx="18" cy="6" r="3"/>',
   hardDriveDownload:
     '<path d="M12 2v8"/><path d="m16 6-4 4-4-4"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 18h.01"/><path d="M10 18h.01"/>',
+  squareTerminal: '<path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>',
   network:
     '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
   cpu: '<path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/>',
@@ -63,6 +64,7 @@ const TINTS = {
   docker: ['#7dd3fc', '#0284c7'],
   vms: ['#a78bfa', '#4f46e5'],
   backup: ['#fbbf24', '#ea580c'],
+  sandboxes: ['#52525b', '#18181b'],
   network: ['#67e8f9', '#0891b2'],
   updates: ['#6ee7b7', '#059669'],
   security: ['#fda4af', '#e11d48'],
@@ -78,6 +80,7 @@ const FEATURE_ICONS = {
   docker: 'box',
   vms: 'monitorCog',
   backup: 'hardDriveDownload',
+  sandboxes: 'squareTerminal',
   network: 'network',
   updates: 'refresh',
   security: 'shield',
@@ -94,6 +97,7 @@ const FEATURE_AREAS = {
   docker: 'apps',
   vms: 'vms',
   backup: 'backup',
+  sandboxes: 'sandboxes',
   network: 'network',
   updates: 'updates',
   security: 'security',
@@ -107,6 +111,7 @@ const AREAS = {
   apps: { tile: 'apps', shots: ['apps', 'docker'] },
   vms: { tile: 'vms', shots: ['vms', 'vm-console'] },
   backup: { tile: 'backup', shots: ['backup', 'backup-restore'] },
+  sandboxes: { tile: 'sandboxes', shots: ['sandboxes', 'sandbox-terminal'] },
   network: { tile: 'network' },
   security: { tile: 'security' },
   updates: { tile: 'updates', shots: ['updates', 'config-backup'] },
@@ -121,6 +126,7 @@ const TOUR_IMAGES = {
   docker: ['docker'],
   vms: ['vms', 'vm-console'],
   backup: ['backup', 'backup-restore'],
+  sandboxes: ['sandboxes', 'sandbox-terminal'],
   updates: ['updates'],
 }
 const NODE_ICONS = ['monitor', 'server', 'shield', 'layers']
@@ -148,9 +154,10 @@ function site(t, c, home) {
   const href = (lang) => `${c.root}${c.alternates[lang]}` || './'
   const features = home ? './' : 'features/'
 
-  // A badge for what is only in the test release (while there is one) or
-  // a preview; in the texts as [[next]] and [[preview]]. Text in {{ }} is
-  // there only while there is a test release.
+  // A badge for what is only in the test release (while there is one), a
+  // preview, or what only the development builds have so far; in the texts
+  // as [[next]], [[preview]] and [[dev]]. Text in {{ }} is there only while
+  // there is a test release.
   const badge = (kind) =>
     kind === 'next' && !c.next ? '' : `<span class="badge badge-${kind}">${t.badges[kind]}</span>`
   const fill = (s) =>
@@ -158,6 +165,7 @@ function site(t, c, home) {
       .replace(/\{\{([\s\S]*?)\}\}/g, (_, text) => (c.next ? text : ''))
       .replaceAll('[[next]]', badge('next'))
       .replaceAll('[[preview]]', badge('preview'))
+      .replaceAll('[[dev]]', badge('dev'))
       .replaceAll('{nextVersion}', c.next ? c.next.version : '')
       .replaceAll('{nextIsoAmd64}', c.next ? c.next.iso.amd64 : '')
       .replaceAll('{nextIsoArm64}', c.next ? c.next.iso.arm64 : '')
@@ -487,6 +495,7 @@ export function renderHome(t, c) {
       </ol>
       <div class="features-more reveal">
         ${c.next ? `<p class="legend">${fill(t.features.legend)}</p>` : ''}
+        ${t.features.items.some((f) => f.marks?.includes('dev')) ? `<p class="legend">${fill(t.features.legendDev)}</p>` : ''}
         <a class="link" href="${s.features}">${t.features.more}${icon('arrowRight', 16)}</a>
       </div>
     </div>

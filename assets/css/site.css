@@ -222,7 +222,8 @@ code {
   transform: translateX(4px);
 }
 
-/* Badges: what is only in the test release, and what is a preview. */
+/* Badges: what is only in the test release or in the development builds,
+   and what is a preview. */
 
 .badges {
   display: inline-flex;
@@ -243,7 +244,8 @@ code {
   white-space: nowrap;
   vertical-align: 2px;
 }
-.badge-next {
+.badge-next,
+.badge-dev {
   color: var(--blue-text);
   border-color: color-mix(in srgb, var(--blue-text) 45%, transparent);
 }
@@ -252,7 +254,8 @@ code {
   background: var(--amber-bg);
   border-color: var(--amber-line);
 }
-.hero .badge-next {
+.hero .badge-next,
+.hero .badge-dev {
   color: #fff;
   border-color: rgba(255, 255, 255, 0.5);
 }

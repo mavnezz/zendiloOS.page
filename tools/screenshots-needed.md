@@ -42,6 +42,23 @@ monospaced one in names, quiet states.
 | `backup-restore` | Backup → Restore | the media task's version, only `Movies` chosen |
 | `config-backup` | Control panel → Configuration backup, scrolled to the schedule | weekly on Sunday at 03:00 into `backups/nas-config`, keep 7, run once |
 
+## Taken from a development build (test VM 2, 2026-12-08)
+
+0.5.3+dev.20261208081125.g6b05a36, the Sandboxes plugin's first build with
+the terminal's UTF-8 locale.
+
+| Image | View | Demo data, kept on the test machine |
+| --- | --- | --- |
+| `sandboxes` | Sandboxes → Sandboxes | a share `projects` on `tank` with a small Vite site in `website` and a Node API in `api`; sandboxes `bakery` (Claude Code on `projects/website`, 2 vCPUs, 4 GiB, running), `orders-api` (Codex on `projects/api`, 1.5 GiB) and `scratch` (a shell, no folder, 1 GiB), stopped ones given little memory so no warning shows |
+| `sandbox-terminal` | `bakery` → Overview → Start agent, the terminal window at its own size (960 × 640) | Claude Code's first start gone through (theme, notes, the folder trusted), a request typed and not sent: no key is given, the stored keys stay out of the shot |
+
+The headless browser needs fonts with the symbols Claude Code draws (⏺, ⎿,
+✻, the logo's block elements), or they come out as empty boxes: Noto Sans
+Symbols, Noto Sans Symbols 2 and DejaVu Sans Mono, through a fontconfig file
+of the browser's own (`FONTCONFIG_FILE`) rather than installed for the
+machine. Keys that `{"type": …}` cannot send (arrow keys) went through
+`Input.dispatchKeyEvent` directly.
+
 A window is given its place and size through `zendiloos.desktop.<account>`
 in the browser's storage before the page is loaded, which also opens it on
 the page wanted, so no shot depends on where a window was left.
