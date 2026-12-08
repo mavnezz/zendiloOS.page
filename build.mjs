@@ -30,7 +30,16 @@ const project = {
   // points to it and its ISOs, and what only it has carries a badge. Set it
   // to null once that version is out as a stable release, and the pointer,
   // the badges and what the texts say only of it go.
-  next: null,
+  next: {
+    version: '0.6.0~rc.1',
+    url: 'https://github.com/mavnezz/zendiloOS/releases/tag/v0.6.0-rc.1',
+    iso: {
+      amd64: 'https://github.com/mavnezz/zendiloOS/releases/download/v0.6.0-rc.1/zendiloos-amd64-netinst.iso',
+      arm64: 'https://github.com/mavnezz/zendiloOS/releases/download/v0.6.0-rc.1/zendiloos-arm64-netinst.iso',
+    },
+    // Its packages as GitHub names them, with "." where the version has "~".
+    deb: { amd64: 'zendiloos_0.6.0.rc.1_amd64.deb', arm64: 'zendiloos_0.6.0.rc.1_arm64.deb' },
+  },
   // A page with the provider's details (Impressum), if there is one.
   imprint: process.env.IMPRINT_URL ?? '',
 }
